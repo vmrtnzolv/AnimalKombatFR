@@ -1,0 +1,323 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #000;
+  font-family: 'Press Start 2P', cursive;
+}
+
+.game-container {
+  position: relative;
+  width: 900px;
+  height: 600px;
+  overflow: hidden;
+}
+
+/* Background */
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, #0d0505 0%, #1a0a0a 30%, #2a1212 60%, #1a0808 100%);
+  z-index: 0;
+}
+
+/* Stone Floor */
+.stone-floor {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 180px;
+  background: linear-gradient(to bottom, #3a2525 0%, #2a1818 15%, #1a0a0a 100%);
+  z-index: 1;
+}
+
+.floor-edge {
+  position: absolute;
+  top: 420px;
+  width: 100%;
+  height: 4px;
+  background-color: #4a3030;
+  z-index: 2;
+}
+
+/* Pillars */
+.pillars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.pillar {
+  position: absolute;
+  width: 50px;
+  height: 370px;
+  top: 50px;
+  background-color: #150808;
+}
+
+.pillar-top {
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  width: 66px;
+  height: 20px;
+  background-color: #1a0a0a;
+}
+
+/* Torches */
+.torch {
+  position: absolute;
+  width: 40px;
+  height: 80px;
+  z-index: 3;
+}
+
+.torch-left {
+  left: 30px;
+  top: 160px;
+}
+
+.torch-right {
+  right: 30px;
+  top: 160px;
+}
+
+.torch-holder {
+  position: absolute;
+  left: 14px;
+  top: 40px;
+  width: 12px;
+  height: 50px;
+  background-color: #3a2020;
+}
+
+.torch-top {
+  position: absolute;
+  left: 10px;
+  top: 35px;
+  width: 20px;
+  height: 12px;
+  background-color: #4a2828;
+}
+
+.flame {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.flame-outer {
+  left: 5px;
+  top: 5px;
+  width: 30px;
+  height: 45px;
+  background-color: #FF4500;
+  animation: flicker 0.3s infinite alternate;
+}
+
+.flame-inner {
+  left: 10px;
+  top: 15px;
+  width: 20px;
+  height: 30px;
+  background-color: #FFA500;
+  animation: flicker 0.2s infinite alternate;
+}
+
+.flame-core {
+  left: 14px;
+  top: 22px;
+  width: 12px;
+  height: 20px;
+  background-color: #FFDD00;
+  animation: flicker 0.15s infinite alternate;
+}
+
+.torch-glow {
+  position: absolute;
+  left: -60px;
+  top: -40px;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(255, 100, 0, 0.2) 0%, rgba(255, 100, 0, 0) 70%);
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.05) translateY(-2px);
+    opacity: 0.9;
+  }
+}
+
+/* Health Bars UI */
+.health-bars-ui {
+  position: absolute;
+  top: 20px;
+  left: 25px;
+  right: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.health-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 320px;
+}
+
+.zebra-health {
+  align-items: flex-start;
+}
+
+.hippo-health {
+  align-items: flex-end;
+}
+
+.health-bar-container {
+  position: relative;
+  width: 300px;
+  height: 28px;
+  background-color: #2a1515;
+}
+
+.health-bar-bg {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 296px;
+  height: 24px;
+  background-color: #8B0000;
+}
+
+.health-bar {
+  position: absolute;
+  top: 2px;
+  height: 24px;
+  transition: width 0.3s ease;
+}
+
+.zebra-health .health-bar {
+  left: 2px;
+  width: 220px;
+  background: linear-gradient(to bottom, #32CD32 0%, #228B22 100%);
+}
+
+.hippo-health .health-bar {
+  right: 2px;
+  width: 220px;
+  background: linear-gradient(to bottom, #228B22 0%, #32CD32 100%);
+}
+
+.fighter-label {
+  color: #FFD700;
+  font-size: 14px;
+}
+
+.vs-text {
+  color: #FFD700;
+  font-size: 20px;
+}
+
+/* Title */
+.game-title {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #8B0000;
+  font-size: 28px;
+  z-index: 5;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Fight Text */
+.fight-text {
+  position: absolute;
+  top: 250px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #FFD700;
+  font-size: 56px;
+  z-index: 10;
+  text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.7);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+
+/* Fighters */
+.fighter {
+  position: absolute;
+  z-index: 5;
+}
+
+.zebra-fighter {
+  left: 282px;
+  top: 317px;
+  width: 138px;
+  height: 138px;
+  transform: scaleX(-1);
+}
+
+.hippo-fighter {
+  left: 570px;
+  top: 340px;
+  width: 140px;
+  height: 110px;
+}
+
+.fighter img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.fighter.placeholder {
+  background: linear-gradient(135deg, #4a4a4a 25%, #3a3a3a 50%, #4a4a4a 75%);
+  border: 2px dashed #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fighter.placeholder::after {
+  content: '?';
+  color: #888;
+  font-size: 48px;
+}
+
+/* Controls */
+.controls-text {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #666666;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  z-index: 10;
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Kombat</title>
+  <link rel="stylesheet" href="animal-kombat.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="game-container">
+    <!-- Background -->
+    <div class="background"></div>
+
+    <!-- Stone Floor -->
+    <div class="stone-floor"></div>
+    <div class="floor-edge"></div>
+
+    <!-- Pillars -->
+    <div class="pillars">
+      <div class="pillar" style="left: 60px;"><div class="pillar-top"></div></div>
+      <div class="pillar" style="left: 200px;"><div class="pillar-top"></div></div>
+      <div class="pillar" style="left: 340px;"><div class="pillar-top"></div></div>
+      <div class="pillar" style="left: 510px;"><div class="pillar-top"></div></div>
+      <div class="pillar" style="left: 650px;"><div class="pillar-top"></div></div>
+      <div class="pillar" style="left: 790px;"><div class="pillar-top"></div></div>
+    </div>
+
+    <!-- Torches -->
+    <div class="torch torch-left">
+      <div class="torch-holder"></div>
+      <div class="torch-top"></div>
+      <div class="flame flame-outer"></div>
+      <div class="flame flame-inner"></div>
+      <div class="flame flame-core"></div>
+      <div class="torch-glow"></div>
+    </div>
+
+    <div class="torch torch-right">
+      <div class="torch-holder"></div>
+      <div class="torch-top"></div>
+      <div class="flame flame-outer"></div>
+      <div class="flame flame-inner"></div>
+      <div class="flame flame-core"></div>
+      <div class="torch-glow"></div>
+    </div>
+
+    <!-- Health Bars UI -->
+    <div class="health-bars-ui">
+      <div class="health-section zebra-health">
+        <div class="health-bar-container">
+          <div class="health-bar-bg"></div>
+          <div class="health-bar" id="zebra-health-bar"></div>
+        </div>
+        <span class="fighter-label">ZEBRA</span>
+      </div>
+
+      <span class="vs-text">VS</span>
+
+      <div class="health-section hippo-health">
+        <div class="health-bar-container">
+          <div class="health-bar-bg"></div>
+          <div class="health-bar" id="hippo-health-bar"></div>
+        </div>
+        <span class="fighter-label">HIPPO</span>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <h1 class="game-title">ANIMAL KOMBAT</h1>
+
+    <!-- Fight Text -->
+    <div class="fight-text" id="fight-text">FIGHT!</div>
+
+    <!-- Fighters -->
+    <div class="fighter zebra-fighter" id="zebra">
+      <img src="images/ChatGPT Image Jan 28, 2026, 01_45_44 PM.png" alt="Zebra Fighter">
+    </div>
+
+    <div class="fighter hippo-fighter" id="hippo">
+      <img src="images/ChatGPT Image Jan 28, 2026, 01_42_39 PM.png" alt="Hippo Fighter">
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-text">← → MOVE  |  A PUNCH  |  S KICK</div>
+  </div>
+
+  <script src="animal-kombat.js"></script>
+</body>
+</html>
